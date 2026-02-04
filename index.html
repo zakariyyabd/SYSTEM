@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>DEPOT SME AGADIR</title>
+    
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- CRITICAL CSS (Inline for immediate render) -->
+    <style>
+        body, html { margin: 0; padding: 0; background-color: #020617; color: white; font-family: monospace; overflow-x: hidden; }
+        #loading-screen { position: fixed; inset: 0; z-index: 9999; background: #020617; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s; }
+        .loader-bar { width: 200px; height: 2px; background: #1f2937; position: relative; overflow: hidden; }
+        .loader-progress { width: 100%; height: 100%; background: #00f0ff; animation: load 1.5s infinite ease-in-out; transform-origin: 0% 50%; }
+        @keyframes load { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+        .fallback-error { color: #ff003c; text-align: center; padding: 20px; display: none; margin-top: 50px;}
+    </style>
+
+    <!-- DEPENDENCIES (UMD for GitHub Pages Stability) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        agency: { 950: '#020617', 900: '#0a0a0a', 800: '#111827', accent: '#00f0ff', secondary: '#0aff0a', danger: '#ff003c' }
+                    },
+                    fontFamily: { mono: ['"JetBrains Mono"', 'monospace'], tech: ['"Share Tech Mono"', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- LOADING SCREEN (Visible by default) -->
+    <div id="loading-screen">
+        <div style="font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #00f0ff; margin-bottom: 20px;">INITIALIZING SECURITY...</div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <!-- REACT ROOT -->
+    <div id="root">
+        <!-- Fallback only visible if JS crashes -->
+        <div id="fallback-msg" class="fallback-error">
+            SYSTEM CRITICAL ERROR<br>JAVASCRIPT FAILED TO INITIALIZE<br>
+            CHECK CONNECTION OR RELOAD
+        </div>
+    </div>
+
+    <!-- SAFETY TIMEOUT FOR FALLBACK -->
+    <script>
+        setTimeout(() => {
+            const root = document.getElementById('root');
+            if(root && root.children.length === 1 && document.getElementById('fallback-msg')) {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('fallback-msg').style.display = 'block';
+            }
+        }, 10000);
+    </script>
+
+    <!-- MAIN ENGINE -->
+    <script type="text/babel" src="./script.js"></script>
+</body>
+</html>

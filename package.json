@@ -1,0 +1,7 @@
+{
+  "name": "depot-sme-agadir",
+  "version": "2.2.0",
+  "description": "Production Ready PWA",
+  "main": "index.html",
+  "scripts": { "start": "serve" }
+}
